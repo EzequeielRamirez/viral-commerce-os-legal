@@ -1,0 +1,11 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Conectando…</title><meta name="referrer" content="no-referrer"></head><body>
+<p id="m">Volviendo a la aplicación local…</p>
+<script>
+// Reenvía los parámetros de OAuth (code, state, error) al equipo local del propio usuario.
+(function(){
+  var q = location.search || "";
+  var dest = "http://localhost:8000/api/oauth/callback" + q;
+  location.replace(dest);
+  setTimeout(function(){document.getElementById("m").textContent="Si no se abre sola, vuelve a la aplicación y repite la conexión.";},4000);
+})();
+</script></body></html>
